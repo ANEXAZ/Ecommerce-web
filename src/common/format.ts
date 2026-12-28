@@ -1,4 +1,4 @@
-const money = new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' })
+const money = new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EGP' })
 
 export function formatMoney(amount: number) {
   return money.format(amount)

@@ -94,6 +94,7 @@ function OrdersPage() {
 
   return (
     <div className="app-shell">
+      <title>Orders</title>
       <OrdersHeader orderCount={shownCount} />
 
       {status && (
@@ -162,6 +163,7 @@ function OrdersPage() {
 
           {!searchActive && (
             <Pagination
+              itemName="orders"
               page={page.number}
               size={page.size}
               totalPages={page.totalPages}

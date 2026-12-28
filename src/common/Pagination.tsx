@@ -1,40 +1,54 @@
 interface PaginationProps {
+  /** What is being paged, in plural, e.g. "orders". */
+  itemName: string
   page: number
   size: number
   totalPages: number
   totalElements: number
   disabled: boolean
   onPage: (page: number) => void
-  onSizeChange: (size: number) => void
+  /** Leave out to hide the page size choice. */
+  onSizeChange?: (size: number) => void
 }
 
-function Pagination({ page, size, totalPages, totalElements, disabled, onPage, onSizeChange }: PaginationProps) {
+function Pagination({
+  itemName,
+  page,
+  size,
+  totalPages,
+  totalElements,
+  disabled,
+  onPage,
+  onSizeChange,
+}: PaginationProps) {
   const atStart = page <= 0
   const atEnd = page >= totalPages - 1
   const from = totalElements === 0 ? 0 : page * size + 1
   const to = Math.min((page + 1) * size, totalElements)
 
   return (
-    <nav className="pagination" aria-label="Orders pagination">
+    <nav className="pagination" aria-label="Pagination">
       <p className="muted pagination-summary">
         {totalElements === 0
-          ? 'No orders'
-          : `Showing ${from.toLocaleString()}–${to.toLocaleString()} of ${totalElements.toLocaleString()} orders`}
+          ? `No ${itemName}`
+          : `Showing ${from.toLocaleString()}–${to.toLocaleString()} of ${totalElements.toLocaleString()} ${itemName}`}
       </p>
       <div className="pagination-controls">
-        <label className="page-size">
-          Per page
-          <select
-            name="pageSize"
-            value={size}
-            disabled={disabled}
-            onChange={(event) => onSizeChange(Number(event.target.value))}
-          >
-            <option value={10}>10</option>
-            <option value={20}>20</option>
-            <option value={50}>50</option>
-          </select>
-        </label>
+        {onSizeChange && (
+          <label className="page-size">
+            Per page
+            <select
+              name="pageSize"
+              value={size}
+              disabled={disabled}
+              onChange={(event) => onSizeChange(Number(event.target.value))}
+            >
+              <option value={10}>10</option>
+              <option value={20}>20</option>
+              <option value={50}>50</option>
+            </select>
+          </label>
+        )}
         <button
           type="button"
           className="btn-ghost"
