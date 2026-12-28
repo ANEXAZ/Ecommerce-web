@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 
+/** The latest answer for each address, so that returning to a page shows it at once while it reloads. */
+const cache = new Map<string, unknown>()
+
 interface Loaded<T> {
   request: string
   data?: T
@@ -22,6 +25,7 @@ export function useApi<T>(url: string) {
         const res = await fetch(url, { signal: controller.signal })
         if (res.ok) {
           const data: T = await res.json()
+          cache.set(url, data)
           if (!controller.signal.aborted) setLoaded({ request, data })
           return
         }
@@ -38,7 +42,7 @@ export function useApi<T>(url: string) {
 
   const loading = loaded.request !== request
   return {
-    data: loaded.data,
+    data: loading ? ((cache.get(url) as T | undefined) ?? loaded.data) : loaded.data,
     loading,
     errorStatus: loading ? undefined : loaded.errorStatus,
     retry: () => setAttempt((current) => current + 1),

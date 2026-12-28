@@ -36,6 +36,7 @@
 }
 
 .is-loading {
+  transition: opacity 0.15s 0.3s;
   opacity: 0.6;
 }
 
@@ -147,6 +148,20 @@
 .product-name-cell {
   min-width: 180px;
   white-space: normal;
+}
+
+.product-name-cell div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-name-cell .product-image {
+  flex: none;
+  width: 44px;
+  border-radius: 8px;
+  font-size: 0.6rem;
+  text-align: center;
 }
 
 .product-name-cell a {

@@ -2,7 +2,7 @@ import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 
 function Layout() {
   return (
-    <>
+    <div className="shop">
       <header className="site-header">
         <Link to="/products" className="site-name">
           Ecommerce
@@ -16,7 +16,7 @@ function Layout() {
         <Outlet />
       </main>
       <ScrollRestoration />
-    </>
+    </div>
   )
 }
 

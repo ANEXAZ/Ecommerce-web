@@ -20,6 +20,7 @@ The API must already be running on port 8080. This repo is the UI only.
 - The backend is the source of truth; its README lists the endpoints
 - Call the API with relative `/api/...` paths so the Vite proxy works in dev
 - Load data with `useApi`, and send changes with `sendRequest`, which turns API errors into messages for the user
+- Admin pages use `PageHeading`, and `AdminLayout` provides the sidebar
 - Product filters live in the page address
 - All prices are in EGP; show them with `formatMoney`
 

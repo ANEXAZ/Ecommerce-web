@@ -50,7 +50,7 @@ function ProductForm({ product, onSave }: ProductFormProps) {
   if (errorStatus !== undefined) {
     return <LoadError message="Categories could not be loaded." onRetry={retry} />
   }
-  if (!categories) return <p className="message">Loading…</p>
+  if (!categories) return <p className="message delayed">Loading…</p>
   if (categories.length === 0) {
     return (
       <div className="message">

@@ -11,7 +11,7 @@ function ProductPage() {
   const { slug = '' } = useParams()
   const { data: product, loading, errorStatus, retry } = useProduct(slug)
 
-  if (loading) return <p className="message">Loading product…</p>
+  if (loading && product?.slug !== slug) return <p className="message delayed">Loading product…</p>
   if (errorStatus === 404) return <NotFoundPage title="Product not found" />
   if (!product) return <LoadError message="This product could not be loaded." onRetry={retry} />
 

@@ -21,7 +21,7 @@ function ProductsPage() {
     if (errorStatus !== undefined) {
       return <LoadError message="Products could not be loaded." onRetry={handleRetry} />
     }
-    if (!products) return <p className="message">Loading products…</p>
+    if (!products) return <p className="message delayed">Loading products…</p>
     if (products.content.length === 0) {
       return (
         <div className="message">

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { errorMessage } from '../common/errorMessage.ts'
 import LoadError from '../common/LoadError.tsx'
+import PageHeading from '../common/PageHeading.tsx'
 import StatusBanner from '../common/StatusBanner.tsx'
 import type { ShowStatus, Status } from '../common/types.ts'
 import './categories.css'
@@ -38,7 +39,7 @@ function AdminCategoriesPage() {
     if (errorStatus !== undefined) {
       return <LoadError message="Categories could not be loaded." onRetry={reload} />
     }
-    if (!categories) return <p className="empty">Loading categories…</p>
+    if (!categories) return <p className="empty delayed">Loading categories…</p>
     if (categories.length === 0) return <p className="empty">No categories yet. Add the first one above.</p>
     return (
       <ul className="category-rows">
@@ -50,9 +51,9 @@ function AdminCategoriesPage() {
   }
 
   return (
-    <div className="app-shell categories-page">
+    <div className="app-shell">
       <title>Categories</title>
-      <h1>Categories</h1>
+      <PageHeading title="Categories" note="How shoppers browse your products" />
       <StatusBanner status={status} />
       <section className="panel">
         <form className="category-form" onSubmit={handleCreate}>

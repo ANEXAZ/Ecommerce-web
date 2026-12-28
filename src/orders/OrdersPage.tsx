@@ -1,13 +1,13 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { errorMessage } from '../common/errorMessage.ts'
+import PageHeading from '../common/PageHeading.tsx'
 import Pagination from '../common/Pagination.tsx'
 import StatusBanner from '../common/StatusBanner.tsx'
 import type { ShowStatus, Status } from '../common/types.ts'
 import CreateOrderForm from './CreateOrderForm.tsx'
 import OrderDetails from './OrderDetails.tsx'
 import { deleteOrder } from './ordersApi.ts'
-import OrdersHeader from './OrdersHeader.tsx'
 import OrderTable from './OrderTable.tsx'
 import type { Order } from './types.ts'
 import { useOrderDetails } from './useOrderDetails.ts'
@@ -21,6 +21,7 @@ function newestFirst(orders: Order[]) {
 function OrdersPage() {
   const [status, setStatus] = useState<Status | null>(null)
   const [lookupId, setLookupId] = useState('')
+  const [creating, setCreating] = useState(false)
   const [deletingId, setDeletingId] = useState<number | null>(null)
 
   const showStatus = useCallback<ShowStatus>((type, message) => setStatus({ type, message }), [])
@@ -51,6 +52,7 @@ function OrdersPage() {
 
   async function handleCreated(created: Order) {
     showStatus('ok', 'Order created')
+    setCreating(false)
     // New orders land on the last page, so jump there to show the result.
     await refresh(Math.floor(page.totalElements / page.size))
     selectOrder(String(created.id), created)
@@ -82,7 +84,7 @@ function OrdersPage() {
     selectOrder(id, page.content.find((order) => String(order.id) === id))
   }
 
-  let listCaption = 'Select a row for details, or look up an id.'
+  let listCaption = `${shownCount.toLocaleString()} ${shownCount === 1 ? 'order' : 'orders'}`
   if (searching) listCaption = 'Searching…'
   else if (searchActive) {
     listCaption = `${shownCount} ${shownCount === 1 ? 'match' : 'matches'} for “${term}”`
@@ -96,24 +98,26 @@ function OrdersPage() {
   return (
     <div className="app-shell">
       <title>Orders</title>
-      <OrdersHeader orderCount={shownCount} />
+      <PageHeading title="Orders" note={listCaption}>
+        <button type="button" className="btn-ghost" onClick={handleRefreshClick} disabled={loading}>
+          Refresh
+        </button>
+        <button
+          type="button"
+          className="btn-primary"
+          aria-expanded={creating}
+          onClick={() => setCreating((current) => !current)}
+        >
+          {creating ? 'Close form' : 'New order'}
+        </button>
+      </PageHeading>
 
       <StatusBanner status={status} />
 
-      <div className="layout">
-        <CreateOrderForm onCreated={handleCreated} showStatus={showStatus} />
+      {creating && <CreateOrderForm onCreated={handleCreated} showStatus={showStatus} />}
 
-        <section className="panel panel-wide" aria-labelledby="list-heading">
-          <div className="panel-toolbar">
-            <div>
-              <h2 id="list-heading">All orders</h2>
-              <p className="muted">{listCaption}</p>
-            </div>
-            <button type="button" className="btn-ghost" onClick={handleRefreshClick} disabled={loading}>
-              {loading ? 'Refreshing…' : 'Refresh'}
-            </button>
-          </div>
-
+      <section className="panel">
+        <div className="order-tools">
           <div className="search-row">
             <label>
               Search orders
@@ -129,7 +133,6 @@ function OrdersPage() {
               Clear
             </button>
           </div>
-
           <form className="lookup" onSubmit={handleLookup}>
             <label>
               Order id
@@ -144,34 +147,34 @@ function OrdersPage() {
               Show details
             </button>
           </form>
+        </div>
 
-          {orders.length === 0 ? (
-            <p className="empty">{emptyMessage}</p>
-          ) : (
-            <OrderTable
-              orders={orders}
-              selectedId={details.selectedId}
-              deletingId={deletingId}
-              busy={loading || searching}
-              onSelect={(order) => selectOrder(String(order.id), order)}
-              onDelete={handleDelete}
-            />
-          )}
+        {orders.length === 0 ? (
+          <p className="empty">{emptyMessage}</p>
+        ) : (
+          <OrderTable
+            orders={orders}
+            selectedId={details.selectedId}
+            deletingId={deletingId}
+            busy={loading || searching}
+            onSelect={(order) => selectOrder(String(order.id), order)}
+            onDelete={handleDelete}
+          />
+        )}
 
-          {!searchActive && (
-            <Pagination
-              itemName="orders"
-              page={page.number}
-              size={page.size}
-              totalPages={page.totalPages}
-              totalElements={page.totalElements}
-              disabled={loading || searching}
-              onPage={(number) => refresh(number)}
-              onSizeChange={(size) => refresh(0, size)}
-            />
-          )}
-        </section>
-      </div>
+        {!searchActive && (
+          <Pagination
+            itemName="orders"
+            page={page.number}
+            size={page.size}
+            totalPages={page.totalPages}
+            totalElements={page.totalElements}
+            disabled={loading || searching}
+            onPage={(number) => refresh(number)}
+            onSizeChange={(size) => refresh(0, size)}
+          />
+        )}
+      </section>
 
       <OrderDetails
         order={details.order}

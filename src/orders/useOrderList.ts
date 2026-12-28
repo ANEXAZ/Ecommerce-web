@@ -12,15 +12,19 @@ const emptyPage: Page<Order> = {
   totalPages: 0,
 }
 
+/** Kept between visits, so that returning to the page shows the same orders at once while they reload. */
+let lastPage = emptyPage
+
 export function useOrderList(showStatus: ShowStatus) {
-  const [page, setPage] = useState(emptyPage)
+  const [page, setPage] = useState(lastPage)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     let cancelled = false
-    fetchOrders(emptyPage.number, emptyPage.size)
-      .then((firstPage) => {
-        if (!cancelled) setPage(firstPage)
+    fetchOrders(lastPage.number, lastPage.size)
+      .then((loaded) => {
+        lastPage = loaded
+        if (!cancelled) setPage(loaded)
       })
       .catch((error: unknown) => {
         if (!cancelled) showStatus('error', errorMessage(error, 'Could not load orders'))
@@ -43,6 +47,7 @@ export function useOrderList(showStatus: ShowStatus) {
         if (number > 0 && number >= loaded.totalPages) {
           loaded = await fetchOrders(Math.max(0, loaded.totalPages - 1), size)
         }
+        lastPage = loaded
         setPage(loaded)
         return true
       } catch (error) {

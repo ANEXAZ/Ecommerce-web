@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { formatMoney } from '../common/format.ts'
+import ProductImage from './ProductImage.tsx'
 import type { Product } from './types.ts'
 
 interface AdminProductTableProps {
@@ -26,7 +27,10 @@ function AdminProductTable({ products, changingId, onSetActive }: AdminProductTa
           {products.map((product) => (
             <tr key={product.id}>
               <td className="product-name-cell">
-                <Link to={`/admin/products/${product.id}`}>{product.name}</Link>
+                <div>
+                  <ProductImage url={product.imageUrl} alt="" />
+                  <Link to={`/admin/products/${product.id}`}>{product.name}</Link>
+                </div>
               </td>
               <td>{product.category.name}</td>
               <td>{formatMoney(product.price)}</td>
