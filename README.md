@@ -1,16 +1,29 @@
-# React + Vite
+# Ecommerce-web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web client for an e-commerce store. The API is in [Ecommerce-service](https://github.com/ANEXAZ/Ecommerce-service).
 
-Currently, two official plugins are available:
+**Stack:** React 19, TypeScript, Vite
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
+You need Node.js, and the API running at `http://localhost:8080`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+The app runs at `http://localhost:5173`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Check it
+
+```bash
+npm run lint
+npm run build
+```
+
+`build` also type-checks the code.
+
+## Structure
+
+Code is grouped by feature. `src/orders` holds the orders page with its components, hooks and API calls; `src/common` holds what features share.
