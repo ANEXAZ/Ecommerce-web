@@ -33,8 +33,8 @@ function OrderTable({ orders, selectedId, deletingId, busy, onSelect, onDelete }
               onClick={() => onSelect(order)}
             >
               <td>{order.id}</td>
-              <td>{order.customerName}</td>
-              <td>{order.productName}</td>
+              <td className="name-cell">{order.customerName}</td>
+              <td className="name-cell">{order.productName}</td>
               <td>{order.quantity}</td>
               <td>{formatMoney(order.price)}</td>
               <td>{formatDate(order.createdDate)}</td>

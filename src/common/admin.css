@@ -80,6 +80,21 @@
   stroke-linejoin: round;
 }
 
+/* Makes room for every table column beside the sidebar on small laptops. */
+@media (max-width: 1100px) {
+  .admin-main {
+    padding-inline: 20px;
+  }
+
+  .admin-main :is(th, td) {
+    padding-inline: 8px;
+  }
+
+  .admin-main .name-cell {
+    white-space: normal;
+  }
+}
+
 @media (max-width: 860px) {
   .admin {
     display: block;
