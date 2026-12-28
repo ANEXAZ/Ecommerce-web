@@ -203,6 +203,20 @@
 }
 
 @media (max-width: 860px) {
+  /* One row that swipes sideways, so many categories don't push the products down. */
+  .category-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -16px;
+    padding: 3px 16px;
+  }
+
+  .chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
   .product-form {
     grid-template-columns: minmax(0, 1fr);
   }

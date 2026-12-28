@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import type { Category } from '../categories/types.ts'
 import DebouncedInput from '../common/DebouncedInput.tsx'
 import { sortOptions } from './types.ts'
@@ -14,10 +14,20 @@ function ProductFilterBar({ categories, filters, onChange }: ProductFilterBarPro
   const setQuery = useCallback((query: string) => onChange({ query }), [onChange])
   const setMinPrice = useCallback((minPrice: string) => onChange({ minPrice }), [onChange])
   const setMaxPrice = useCallback((maxPrice: string) => onChange({ maxPrice }), [onChange])
+  const categoryList = useRef<HTMLDivElement>(null)
+
+  // On phones the categories are one scrolling row, so bring the selected one into view.
+  useEffect(() => {
+    const list = categoryList.current
+    const selected = list?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    if (!list || !selected) return
+    const { left, width } = selected.getBoundingClientRect()
+    list.scrollLeft += left - list.getBoundingClientRect().left - (list.clientWidth - width) / 2
+  }, [categories, filters.category])
 
   return (
     <search className="filters">
-      <div className="category-list" role="group" aria-label="Category">
+      <div ref={categoryList} className="category-list" role="group" aria-label="Category">
         {[{ slug: '', name: 'All' }, ...categories].map((category) => (
           <button
             key={category.slug}
