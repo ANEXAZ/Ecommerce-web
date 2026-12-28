@@ -59,7 +59,9 @@ p {
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 
@@ -79,23 +81,29 @@ input {
   text-decoration: none;
 }
 
-.site-nav {
+.site-nav,
+.admin-nav {
   display: flex;
   gap: 20px;
 }
 
-.site-nav a {
+.admin-nav {
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+:is(.site-nav, .admin-nav) a {
   padding: 6px 0;
   border-bottom: 2px solid transparent;
   color: var(--muted);
   text-decoration: none;
 }
 
-.site-nav a:hover {
+:is(.site-nav, .admin-nav) a:hover {
   color: var(--ink);
 }
 
-.site-nav a.active {
+:is(.site-nav, .admin-nav) a.active {
   color: var(--ink);
   border-color: var(--accent);
 }
@@ -168,6 +176,13 @@ input {
   gap: 16px;
 }
 
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -207,7 +222,8 @@ label {
 }
 
 input,
-select {
+select,
+textarea {
   width: 100%;
   border: 1px solid var(--line);
   background: #fff;
@@ -217,7 +233,8 @@ select {
 }
 
 input:focus,
-select:focus {
+select:focus,
+textarea:focus {
   outline: 2px solid color-mix(in srgb, var(--accent) 45%, white);
   border-color: var(--accent);
 }
@@ -308,6 +325,12 @@ button:disabled {
   cursor: not-allowed;
 }
 
+a:is(.btn-primary, .btn-ghost) {
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-decoration: none;
+}
+
 .btn-primary {
   background: var(--accent);
   color: #fff;
@@ -368,6 +391,10 @@ tbody tr {
 
 tbody tr:hover {
   background: #faf4eb;
+}
+
+.table-static tbody tr {
+  cursor: auto;
 }
 
 .row-active {
@@ -444,6 +471,7 @@ dd {
 
   input,
   select,
+  textarea,
   .btn-secondary,
   .btn-ghost {
     background: #2a251f;

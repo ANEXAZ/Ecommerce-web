@@ -1,0 +1,38 @@
+.categories-page {
+  max-width: 640px;
+}
+
+.category-form {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+}
+
+.category-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.category-form button {
+  white-space: nowrap;
+}
+
+.category-rows {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-rows li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.category-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

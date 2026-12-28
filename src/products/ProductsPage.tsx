@@ -1,7 +1,9 @@
+import { useCategories } from '../categories/categoriesApi.ts'
+import LoadError from '../common/LoadError.tsx'
 import Pagination from '../common/Pagination.tsx'
 import ProductCard from './ProductCard.tsx'
 import ProductFilterBar from './ProductFilterBar.tsx'
-import { useCategories, useProducts } from './productsApi.ts'
+import { useProducts } from './productsApi.ts'
 import './products.css'
 import { useProductFilters } from './useProductFilters.ts'
 
@@ -17,14 +19,7 @@ function ProductsPage() {
 
   function renderResults() {
     if (errorStatus !== undefined) {
-      return (
-        <div className="message" role="alert">
-          <p>Products could not be loaded. Check your connection and try again.</p>
-          <button type="button" className="btn-primary" onClick={handleRetry}>
-            Try again
-          </button>
-        </div>
-      )
+      return <LoadError message="Products could not be loaded." onRetry={handleRetry} />
     }
     if (!products) return <p className="message">Loading products…</p>
     if (products.content.length === 0) {

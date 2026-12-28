@@ -9,7 +9,7 @@ function Layout() {
         </Link>
         <nav className="site-nav" aria-label="Main">
           <NavLink to="/products">Products</NavLink>
-          <NavLink to="/admin/orders">Orders</NavLink>
+          <NavLink to="/admin">Admin</NavLink>
         </nav>
       </header>
       <main>

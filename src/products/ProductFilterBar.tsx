@@ -1,7 +1,8 @@
 import { useCallback } from 'react'
+import type { Category } from '../categories/types.ts'
 import DebouncedInput from '../common/DebouncedInput.tsx'
 import { sortOptions } from './types.ts'
-import type { Category, ProductFilters, ProductSort } from './types.ts'
+import type { ProductFilters, ProductSort } from './types.ts'
 
 interface ProductFilterBarProps {
   categories: Category[]

@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { formatMoney } from '../common/format.ts'
+import LoadError from '../common/LoadError.tsx'
 import NotFoundPage from '../common/NotFoundPage.tsx'
 import ProductImage from './ProductImage.tsx'
 import { useProduct } from './productsApi.ts'
@@ -12,16 +13,7 @@ function ProductPage() {
 
   if (loading) return <p className="message">Loading product…</p>
   if (errorStatus === 404) return <NotFoundPage title="Product not found" />
-  if (!product) {
-    return (
-      <div className="message" role="alert">
-        <p>This product could not be loaded. Check your connection and try again.</p>
-        <button type="button" className="btn-primary" onClick={retry}>
-          Try again
-        </button>
-      </div>
-    )
-  }
+  if (!product) return <LoadError message="This product could not be loaded." onRetry={retry} />
 
   return (
     <>

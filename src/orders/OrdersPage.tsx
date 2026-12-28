@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { errorMessage } from '../common/errorMessage.ts'
 import Pagination from '../common/Pagination.tsx'
+import StatusBanner from '../common/StatusBanner.tsx'
 import type { ShowStatus, Status } from '../common/types.ts'
 import CreateOrderForm from './CreateOrderForm.tsx'
 import OrderDetails from './OrderDetails.tsx'
@@ -97,11 +98,7 @@ function OrdersPage() {
       <title>Orders</title>
       <OrdersHeader orderCount={shownCount} />
 
-      {status && (
-        <p className={`banner banner-${status.type}`} role="status">
-          {status.message}
-        </p>
-      )}
+      <StatusBanner status={status} />
 
       <div className="layout">
         <CreateOrderForm onCreated={handleCreated} showStatus={showStatus} />
