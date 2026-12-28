@@ -37,6 +37,7 @@ function Layout({ children }: LayoutProps) {
         </nav>
       </header>
       <main>{children ?? <Outlet />}</main>
+      <footer className="site-footer">This is a demo store. Nothing here is really for sale.</footer>
       <ScrollRestoration />
     </div>
   )

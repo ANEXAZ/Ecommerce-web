@@ -70,6 +70,9 @@ function AuthForm({ title, submitLabel, newAccount = false, onSubmit, children }
             autoComplete={newAccount ? 'new-password' : 'current-password'}
           />
         </Field>
+        {newAccount && (
+          <p className="muted">This is a demo store, so choose a password you don't use anywhere else.</p>
+        )}
         <label className="checkbox">
           <input type="checkbox" checked={showPassword} onChange={(event) => setShowPassword(event.target.checked)} />
           Show password

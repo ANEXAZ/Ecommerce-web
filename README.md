@@ -38,6 +38,10 @@ npm run build
 
 `build` also type-checks the code.
 
+## Deploy it
+
+Vercel builds this repository as it is. `vercel.json` passes `/api` on to the backend, so replace `BACKEND-DOMAIN` in it with the backend's address first. There are no secrets or environment variables.
+
 ## Structure
 
 Code is grouped by feature. `src/products`, `src/categories`, `src/orders` and `src/user` hold their pages, components, hooks and API calls; `src/common` holds what features share.
