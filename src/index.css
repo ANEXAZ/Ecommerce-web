@@ -89,6 +89,7 @@ textarea {
 
 .site-nav {
   display: flex;
+  align-items: center;
   gap: 20px;
 }
 
@@ -106,6 +107,27 @@ textarea {
 .site-nav a.active {
   color: var(--ink);
   border-color: var(--accent);
+}
+
+.user-name {
+  max-width: 14ch;
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A button that looks like the links around it. */
+.link-button {
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 6px 0;
+  background: none;
+  color: var(--muted);
+}
+
+.link-button:hover:not(:disabled) {
+  color: var(--ink);
 }
 
 .message {
@@ -231,6 +253,19 @@ textarea:focus {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
 }
 
 .field-error {
@@ -423,6 +458,11 @@ dd {
 }
 
 @media (max-width: 860px) {
+  .site-header {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
   .order-tools,
   .field-row {
     grid-template-columns: minmax(0, 1fr);

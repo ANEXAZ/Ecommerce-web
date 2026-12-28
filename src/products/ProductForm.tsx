@@ -1,30 +1,15 @@
 import { useState } from 'react'
-import type { ChangeEvent, ReactNode, SubmitEvent } from 'react'
+import type { ChangeEvent, SubmitEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useCategories } from '../categories/categoriesApi.ts'
 import { ApiError } from '../common/apiRequest.ts'
 import { errorMessage } from '../common/errorMessage.ts'
+import Field from '../common/Field.tsx'
 import LoadError from '../common/LoadError.tsx'
 import StatusBanner from '../common/StatusBanner.tsx'
 import ProductImage from './ProductImage.tsx'
 import './products.css'
 import type { Product, ProductInput } from './types.ts'
-
-interface FieldProps {
-  label: string
-  error?: string
-  children: ReactNode
-}
-
-function Field({ label, error, children }: FieldProps) {
-  return (
-    <label>
-      {label}
-      {children}
-      {error && <span className="field-error">{error}</span>}
-    </label>
-  )
-}
 
 interface ProductFormProps {
   /** Leave out to add a new product. */

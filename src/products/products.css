@@ -182,19 +182,6 @@
   resize: vertical;
 }
 
-.checkbox {
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
-}
-
-.checkbox input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent);
-}
-
 .form-actions {
   display: flex;
   grid-column: 1 / -1;

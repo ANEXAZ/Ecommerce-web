@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { apiFetch } from './apiFetch.ts'
 
 /** The latest answer for each address, so that returning to a page shows it at once while it reloads. */
 const cache = new Map<string, unknown>()
@@ -22,7 +23,7 @@ export function useApi<T>(url: string) {
     async function load() {
       let errorStatus = 0
       try {
-        const res = await fetch(url, { signal: controller.signal })
+        const res = await apiFetch(url, { signal: controller.signal })
         if (res.ok) {
           const data: T = await res.json()
           cache.set(url, data)

@@ -16,10 +16,12 @@ The API must already be running on port 8080. This repo is the UI only.
 
 - Entry: `src/main.tsx` → `src/App.tsx`
 - Routes are in `src/App.tsx`. Shop pages are under `/products`, staff pages under `/admin`
-- Code is grouped by feature: `src/products/`, `src/categories/` and `src/orders/` hold their pages, components, hooks, types and API calls; `src/common/` holds what features share
+- Code is grouped by feature: `src/products/`, `src/categories/`, `src/orders/` and `src/user/` hold their pages, components, hooks, types and API calls; `src/common/` holds what features share
 - The backend is the source of truth; its README lists the endpoints
 - Call the API with relative `/api/...` paths so the Vite proxy works in dev
 - Load data with `useApi`, and send changes with `sendRequest`, which turns API errors into messages for the user
+- Never call `fetch` directly for the API: `apiFetch` adds the CSRF token and notices when a session has ended
+- `useCurrentUser` tells who is logged in; wrap pages that need a login in `RequireUser`
 - Admin pages use `PageHeading`, and `AdminLayout` provides the sidebar
 - Product filters live in the page address
 - All prices are in EGP; show them with `formatMoney`

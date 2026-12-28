@@ -1,0 +1,34 @@
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(420px, 100%);
+  margin: 24px auto 0;
+}
+
+.auth-page form {
+  gap: 16px;
+  margin-top: 0;
+}
+
+.auth-page a {
+  color: var(--accent);
+}
+
+.account-details {
+  margin: 0;
+}
+
+.account-details dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.account-details dd {
+  margin: 2px 0 14px;
+  overflow-wrap: anywhere;
+}
+
+.account-details dd:last-child {
+  margin-bottom: 0;
+}

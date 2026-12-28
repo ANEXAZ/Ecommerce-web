@@ -63,6 +63,20 @@
   color: var(--accent);
 }
 
+.admin-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -14px;
+  padding: 18px 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.admin-user a {
+  text-decoration: none;
+}
+
 .admin-main {
   width: 100%;
   max-width: 1240px;
@@ -120,6 +134,14 @@
     grid-row: 1;
     grid-column: 2;
     padding-right: 0;
+  }
+
+  .admin-user {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 
   .admin-nav {

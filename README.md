@@ -10,11 +10,13 @@ Web client for an e-commerce store. The API is in [Ecommerce-service](https://gi
 |---|---|
 | `/products` | Product grid with search, category and price filters, and sorting |
 | `/products/:slug` | One product |
+| `/signup`, `/login` | Create an account, or log in |
+| `/account` | The logged-in user's details |
 | `/admin/products` | Add, edit and hide products |
 | `/admin/categories` | Add, rename and delete categories |
 | `/admin/orders` | Order management |
 
-There is no login yet, so the admin pages are open.
+The admin pages need an admin account. The API's README explains how to create one.
 
 ## Run it
 
@@ -38,4 +40,4 @@ npm run build
 
 ## Structure
 
-Code is grouped by feature. `src/products`, `src/categories` and `src/orders` hold their pages, components, hooks and API calls; `src/common` holds what features share.
+Code is grouped by feature. `src/products`, `src/categories`, `src/orders` and `src/user` hold their pages, components, hooks and API calls; `src/common` holds what features share.

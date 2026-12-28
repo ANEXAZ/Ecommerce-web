@@ -1,8 +1,14 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
+import LogOutButton from '../user/LogOutButton.tsx'
+import type { User } from '../user/types.ts'
 import './admin.css'
 import Icon from './Icon.tsx'
 
-function AdminLayout() {
+interface AdminLayoutProps {
+  user: User
+}
+
+function AdminLayout({ user }: AdminLayoutProps) {
   return (
     <div className="admin">
       <header className="admin-sidebar">
@@ -27,6 +33,12 @@ function AdminLayout() {
           <Icon name="store" />
           View shop
         </Link>
+        <div className="admin-user">
+          <Link to="/account" className="user-name" aria-label={`Your account, ${user.name}`}>
+            {user.name}
+          </Link>
+          <LogOutButton />
+        </div>
       </header>
       <main className="admin-main">
         <Outlet />
