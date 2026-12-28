@@ -1,6 +1,6 @@
 # Project Instructions
 
-This is a Vite + React (TypeScript) frontend for a local orders API at `http://localhost:8080`. Keep the UI as a single page that covers create, list, details, and delete. Do not add a router unless asked.
+This is the Vite + React (TypeScript) web client for an e-commerce store. The API is a separate Spring Boot project (Ecommerce-service) at `http://localhost:8080`.
 
 ## Commands
 
@@ -10,25 +10,22 @@ This is a Vite + React (TypeScript) frontend for a local orders API at `http://l
 - `npm run lint` — ESLint
 - `npm run preview` — preview the production build
 
-The Spring (or other) orders API must already be running on port 8080. This repo is the UI only.
+The API must already be running on port 8080. This repo is the UI only.
 
 ## Architecture
 
 - Entry: `src/main.tsx` → `src/App.tsx`
-- Code is grouped by feature: `src/orders/` holds the orders page, its components, hooks, types and API calls; `src/common/` holds what features share
-- Orders live in React state; the backend is the source of truth
-- Call the API with relative `/api/orders` paths so the Vite proxy works in dev
-- Order payload: `{ customerName, productName, price, quantity }`
-- Endpoints:
-  - `GET /api/orders` — list
-  - `POST /api/orders` — create
-  - `GET /api/orders/:id` — details (if the API supports it; otherwise show the selected list item)
-  - `DELETE /api/orders/:id` — delete
+- Routes are in `src/App.tsx`: `/products`, `/products/:slug` and `/admin/orders`. Staff pages go under `/admin`
+- Code is grouped by feature: `src/products/` and `src/orders/` hold their pages, components, hooks, types and API calls; `src/common/` holds what features share
+- The backend is the source of truth; its README lists the endpoints
+- Call the API with relative `/api/...` paths so the Vite proxy works in dev
+- Product filters live in the page address
+- All prices are in EGP; show them with `formatMoney`
 
 ## Code Style
 
 - Functional components and hooks only
-- Keep this a one-page app; keep components small, and put data loading in hooks
+- Keep components small, and put data loading in hooks
 - Keep types strict: no `any`
 - Prefer existing CSS variables in `src/index.css` over new CSS libraries
 - Handle loading, empty, and error states for every API action
@@ -36,5 +33,5 @@ The Spring (or other) orders API must already be running on port 8080. This repo
 
 ## Workflow
 
-- After UI changes, run the app and verify create → list → details → delete in the browser
-- Do not introduce routing or extra packages unless asked
+- After UI changes, run the app and check the changed pages in the browser, on desktop and mobile widths
+- Do not add packages unless asked

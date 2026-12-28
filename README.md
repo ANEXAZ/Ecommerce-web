@@ -2,7 +2,15 @@
 
 Web client for an e-commerce store. The API is in [Ecommerce-service](https://github.com/ANEXAZ/Ecommerce-service).
 
-**Stack:** React 19, TypeScript, Vite
+**Stack:** React 19, TypeScript, React Router, Vite
+
+## Pages
+
+| Path | What it shows |
+|---|---|
+| `/products` | Product grid with search, category and price filters, and sorting |
+| `/products/:slug` | One product |
+| `/admin/orders` | Order management |
 
 ## Run it
 
@@ -26,4 +34,4 @@ npm run build
 
 ## Structure
 
-Code is grouped by feature. `src/orders` holds the orders page with its components, hooks and API calls; `src/common` holds what features share.
+Code is grouped by feature. `src/products` and `src/orders` hold their pages, components, hooks and API calls; `src/common` holds what features share.
