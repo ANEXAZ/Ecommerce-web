@@ -1,4 +1,14 @@
-function Pagination({ page, size, totalPages, totalElements, disabled, onPage, onSizeChange }) {
+interface PaginationProps {
+  page: number
+  size: number
+  totalPages: number
+  totalElements: number
+  disabled: boolean
+  onPage: (page: number) => void
+  onSizeChange: (size: number) => void
+}
+
+function Pagination({ page, size, totalPages, totalElements, disabled, onPage, onSizeChange }: PaginationProps) {
   const atStart = page <= 0
   const atEnd = page >= totalPages - 1
   const from = totalElements === 0 ? 0 : page * size + 1

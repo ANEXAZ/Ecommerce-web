@@ -1,4 +1,8 @@
-function Header({ orderCount }) {
+interface OrdersHeaderProps {
+  orderCount: number
+}
+
+function OrdersHeader({ orderCount }: OrdersHeaderProps) {
   return (
     <header className="app-header">
       <div>
@@ -12,4 +16,4 @@ function Header({ orderCount }) {
   )
 }
 
-export default Header
+export default OrdersHeader
