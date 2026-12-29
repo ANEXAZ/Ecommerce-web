@@ -40,7 +40,7 @@ npm run build
 
 ## Deploy it
 
-Vercel builds this repository as it is. `vercel.json` passes `/api` on to the backend, so replace `BACKEND-DOMAIN` in it with the backend's address first. There are no secrets or environment variables.
+Vercel builds this repository as it is. `vercel.json` passes `/api` on to the backend on Railway, so change the address in it if the backend moves. There are no secrets or environment variables.
 
 ## Structure
 
